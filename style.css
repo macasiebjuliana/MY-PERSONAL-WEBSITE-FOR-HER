@@ -1,0 +1,309 @@
+/* ==========================================================================
+   1. Reset, Base & iOS Mobile Optimizations
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* Removes sticky grey flash on touch tap */
+}
+
+body {
+    background-color: #0b0713;
+    color: #f3f0f7;
+    min-height: 100vh;
+    /* Handles safe areas for phone notches and bottom home indicator bars */
+    padding: env(safe-area-inset-top, 20px) 12px calc(env(safe-area-inset-bottom, 20px) + 20px) 12px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Ambient Glow Backgrounds */
+.glow-1, .glow-2 {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(155, 109, 255, 0.18) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    filter: blur(40px);
+    pointer-events: none;
+}
+.glow-1 { top: -40px; left: -40px; }
+.glow-2 { bottom: -40px; right: -40px; }
+
+/* Main Glassmorphic Layout Container */
+.container {
+    width: 100%;
+    max-width: 450px; /* Snug default containment for mobile viewports */
+    margin: 10px auto;
+    padding: 24px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   2. Mobile Typography & Sections
+   ========================================================================== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 1.85rem; /* Scaled down slightly to stay perfectly on screen lines */
+    font-weight: 700;
+    color: #d6c7ff;
+    text-shadow: 0 0 12px rgba(186, 151, 255, 0.5);
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.subtitle {
+    color: #a39bb4;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: #bfa8ff;
+    margin-bottom: 20px;
+    border-left: 4px solid #9b6dff;
+    padding-left: 10px;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   3. Refined Mobile Layout Components
+   ========================================================================== */
+
+/* Day Counter Box */
+.counter-box {
+    text-align: center;
+    background: rgba(155, 109, 255, 0.04);
+    border: 1px solid rgba(155, 109, 255, 0.15);
+    padding: 22px 15px;
+    border-radius: 20px;
+}
+
+.days-number {
+    font-size: 3.5rem; /* Large and prominent, yet securely contained */
+    font-weight: 800;
+    color: #e5deff;
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 0 0 15px rgba(186, 151, 255, 0.5);
+}
+
+.counter-label {
+    color: #a39bb4;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+}
+
+/* Timeline System */
+.timeline {
+    position: relative;
+    border-left: 2px solid rgba(155, 109, 255, 0.2);
+    padding-left: 18px;
+    margin-left: 6px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #9b6dff;
+    box-shadow: 0 0 6px #9b6dff;
+}
+
+.timeline-content h3 {
+    font-size: 1.05rem;
+    color: #e2daf0;
+    margin-bottom: 4px;
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+    color: #a39bb4;
+    line-height: 1.45;
+}
+
+/* Image Gallery (Piles beautifully into a clean stack on mobile screen widths) */
+.gallery-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    opacity: 0.9;
+    display: block;
+}
+
+.caption {
+    padding: 10px;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #d1c9e0;
+}
+
+/* Reason Fluid Pills */
+.reasons-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.reason-pill {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    color: #d1c9e0;
+}
+
+/* Message Letter Box */
+.letter-box {
+    background: rgba(155, 109, 255, 0.04);
+    border: 1px solid rgba(155, 109, 255, 0.15);
+    border-radius: 16px;
+    padding: 18px;
+    line-height: 1.55;
+    color: #e2daf0;
+    font-size: 0.92rem;
+}
+
+/* Vinyl Music Player Widget */
+.music-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(90deg, rgba(155, 109, 255, 0.1), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(155, 109, 255, 0.2);
+    padding: 12px 14px;
+    border-radius: 16px;
+}
+
+.music-image-container {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(155, 109, 255, 0.4);
+    flex-shrink: 0;
+    animation: spin 6s linear infinite;
+}
+
+.music-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.music-info h4 {
+    font-size: 0.92rem;
+    color: #f3f0f7;
+}
+
+.sub-music {
+    font-size: 0.8rem;
+    color: #a39bb4;
+    margin-top: 1px;
+}
+
+/* Footer Details */
+footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #696279;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 18px;
+}
+
+/* ==========================================================================
+   4. Desktop Viewport Media Query Breakpoint (Smooth scaling on wider screens)
+   ========================================================================== */
+@media (min-width: 650px) {
+    body {
+        padding: 40px 20px;
+        align-items: center;
+    }
+    .container {
+        max-width: 800px;
+        padding: 35px;
+    }
+    header h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.4rem; }
+    .days-number { font-size: 4.5rem; }
+    
+    /* Transforms the single stack back to structured layout on desktop */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(186, 151, 255, 0.3);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .reason-pill:hover {
+        background: rgba(155, 109, 255, 0.15);
+        border-color: rgba(155, 109, 255, 0.4);
+        transform: scale(1.04);
+        color: #fff;
+        transition: all 0.2s ease;
+    }
+}
